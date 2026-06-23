@@ -20,8 +20,17 @@ def ingest_db(df, table_name, engine):
     
 def load_raw_data():
     '''this function will load the CSVs as dataframe and ingest into db'''
+    start = time.time()
     for file in os.listdir('data'):
         if '.csv' in file:
             df = pd.read_csv('data/'+file)
             logging.info(f'Ingesting {file} in db')
             ingest_db(df, file[:-4], engine)
+    end = time.time()
+    total_time = (end - start)/60
+    logging.info('--------------Ingestion Complete------------')
+    
+    logging.info(f'\nTotal Time Taken: {total_time} minutes')
+
+if __name__ == '__main__':
+    load_raw_data()
