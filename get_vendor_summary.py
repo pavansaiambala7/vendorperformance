@@ -82,4 +82,6 @@ def clean_data(df):
     '''this function will clean the data'''
     df['Volume'] = df['Volume'].astype('float')
     df.fillna(0, inplace=True)
+    df['VendorName'] = df['VendorName'].str.strip()
+    df['Description'] = df['Description'].str.strip()
     return df
