@@ -84,4 +84,8 @@ def clean_data(df):
     df.fillna(0, inplace=True)
     df['VendorName'] = df['VendorName'].str.strip()
     df['Description'] = df['Description'].str.strip()
+    df['GrossProfit'] = df['TotalSalesDollars'] - df['TotalPurchaseDollars']
+    df['ProfitMargin'] = (df['GrossProfit'] / df['TotalSalesDollars']) * 100
+    df['StockTurnover'] = df['TotalSalesQuantity'] / df['TotalPurchaseQuantity']
+    df['SalesToPurchaseRatio'] = df['TotalSalesDollars'] / df['TotalPurchaseDollars']
     return df
