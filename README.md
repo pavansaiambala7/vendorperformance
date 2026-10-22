@@ -30,3 +30,8 @@ End-to-end vendor performance, inventory, and sales profitability analysis pipel
    python get_vendor_summary.py
    ```
 4. Open the notebooks or `vendor_performance.pbix` to explore results.
+
+## Business Objectives
+- Identify high-performing and underperforming vendors by sales and margin.
+- Analyze bulk purchasing efficiency and unit cost reductions.
+- Evaluate inventory turnover and unsold capital tied up in slow-moving stock.
