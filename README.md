@@ -35,3 +35,9 @@ End-to-end vendor performance, inventory, and sales profitability analysis pipel
 - Identify high-performing and underperforming vendors by sales and margin.
 - Analyze bulk purchasing efficiency and unit cost reductions.
 - Evaluate inventory turnover and unsold capital tied up in slow-moving stock.
+
+## Data Pipeline Architecture
+1. **Ingestion (`ingestion_db.py`)**: Reads raw CSVs from `data/` and writes tables into `inventory.db`.
+2. **Transformation (`get_vendor_summary.py`)**: Joins `purchases`, `purchase_prices`, `sales`, and `vendor_invoice` using SQL CTEs.
+3. **Cleaning & Feature Engineering**: Handles missing values, trims text fields, and derives profitability and turnover KPIs.
+4. **Reporting**: Outputs `vendor_sales_summary` to SQLite/CSV for Python notebooks and Power BI.
