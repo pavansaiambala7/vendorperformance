@@ -47,3 +47,6 @@ End-to-end vendor performance, inventory, and sales profitability analysis pipel
 - **Database**: SQLite
 - **Notebooks**: Jupyter
 - **BI**: Power BI Desktop
+
+## License
+This project is for portfolio and analytical demonstration purposes.
